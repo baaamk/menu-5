@@ -1,4 +1,6 @@
-package menu.domain;
+package menu.domain.coach;
+
+import menu.domain.coach.Coach;
 
 import java.util.ArrayList;
 import java.util.Collections;

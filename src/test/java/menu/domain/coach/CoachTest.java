@@ -1,5 +1,6 @@
-package menu.domain;
+package menu.domain.coach;
 
+import menu.domain.coach.Coach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 

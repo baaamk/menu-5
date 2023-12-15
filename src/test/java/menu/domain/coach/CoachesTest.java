@@ -1,8 +1,9 @@
-package menu.domain;
+package menu.domain.coach;
 
+import menu.domain.coach.Coach;
+import menu.domain.coach.Coaches;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 
