@@ -2,6 +2,7 @@ package menu.domain.coach;
 
 import menu.domain.menu.Menu;
 import menu.domain.menu.MenuCategory;
+import menu.domain.menu.Menus;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -14,7 +15,7 @@ public class AvoidableMenusTest {
     @ParameterizedTest
     @MethodSource("provideUnValidMenus")
     void 못_먹는_메뉴의_개수가_0에서_2개가_아니라면_예외를_발생시킨다(List<Menu> menus) {
-        assertThatThrownBy(() -> new AvoidableMenus(menus))
+        assertThatThrownBy(() -> new AvoidableMenus(new Coach("코치"), new Menus(menus)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("[ERROR] 못 먹는 메뉴는 0 개에서 2 개 사이여야 합니다.");
     }
@@ -29,7 +30,7 @@ public class AvoidableMenusTest {
     @ParameterizedTest
     @MethodSource("provideValidMenus")
     void 못_먹는_메뉴의_개수가_0에서_2개라면_예외를_발생시키지_않는다(List<Menu> menus) {
-        assertThatCode(() -> new AvoidableMenus(menus))
+        assertThatCode(() -> new AvoidableMenus(new Coach("코치"), new Menus(menus)))
                 .doesNotThrowAnyException();
     }
 
