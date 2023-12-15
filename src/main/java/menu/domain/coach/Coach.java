@@ -19,4 +19,8 @@ public final class Coach {
                     String.format("[ERROR] 코치 이름은 %d~%d 글자 이어야 합니다.", MIN_NAME_LENGTH, MAX_NAME_LENGTH));
         }
     }
+
+    public String getName() {
+        return name;
+    }
 }

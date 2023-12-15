@@ -1,2 +1,9 @@
-package menu.view;public class OutputView {
+package menu.view;
+
+public class OutputView {
+    private final Writer writer;
+
+    public OutputView(Writer writer) {
+        this.writer = writer;
+    }
 }
