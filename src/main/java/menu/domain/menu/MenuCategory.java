@@ -25,4 +25,8 @@ public enum MenuCategory {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("[ERROR] 존재하지 않는 메뉴입니다."));
     }
+
+    public List<Menu> getMenus() {
+        return menus;
+    }
 }
