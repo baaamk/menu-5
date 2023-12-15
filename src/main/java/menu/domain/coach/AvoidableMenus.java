@@ -3,11 +3,6 @@ package menu.domain.coach;
 import menu.domain.menu.Menu;
 import menu.domain.menu.Menus;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-
 public final class AvoidableMenus {
     private static final int MINIMUM_NUMBER_OF_MENUS = 0;
     private static final int MAXIMUM_NUMBER_OF_MENUS = 2;
@@ -27,5 +22,13 @@ public final class AvoidableMenus {
                     String.format("[ERROR] 못 먹는 메뉴는 %d 개에서 %d 개 사이여야 합니다.",
                             MINIMUM_NUMBER_OF_MENUS, MAXIMUM_NUMBER_OF_MENUS));
         }
+    }
+
+    public Coach getCoach() {
+        return coach;
+    }
+
+    public Menus getMenus() {
+        return menus;
     }
 }

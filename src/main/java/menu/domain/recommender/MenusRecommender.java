@@ -3,6 +3,7 @@ package menu.domain.recommender;
 import menu.domain.coach.AvoidableMenus;
 import menu.domain.coach.RecommendedMenus;
 import menu.domain.menu.MenuCategory;
+import menu.domain.menu.Menus;
 
 import java.util.Collections;
 import java.util.List;
@@ -22,11 +23,14 @@ public class MenusRecommender {
     }
 
     public List<RecommendedMenus> recommendMenus(List<AvoidableMenus> avoidableMenus) {
-        List<MenuCategory> recommendedCategories = selectCategories();
-        return Collections.emptyList();
+        List<MenuCategory> recommendedCategories = recommendCategories();
+        
+        return avoidableMenus.stream()
+                .map(avoidableMenu -> recommendMenus(recommendedCategories, avoidableMenu))
+                .collect(Collectors.toList());
     }
 
-    private List<MenuCategory> selectCategories() {
+    private List<MenuCategory> recommendCategories() {
         while (true) {
             List<MenuCategory> categories = categorySelector.selectCategories(RECOMMENDED_MENU_NUMBER);
             if (!isDuplicateMoreThanMaxNumber(categories)) {
@@ -41,5 +45,20 @@ public class MenusRecommender {
                 .values()
                 .stream()
                 .anyMatch(count -> count > MAX_CATEGORY_DUPLICATE_NUMBER);
+    }
+
+    private RecommendedMenus recommendMenus(List<MenuCategory> categories, AvoidableMenus avoidableMenus) {
+        while (true) {
+            Menus recommendedMenus = new Menus(categories.stream()
+                    .map(menuSelector::selectMenu)
+                    .collect(Collectors.toList()));
+            if (checkRecommendedMenus(recommendedMenus, avoidableMenus)) {
+                return new RecommendedMenus(avoidableMenus.getCoach(), recommendedMenus);
+            }
+        }
+    }
+
+    private boolean checkRecommendedMenus(Menus recommendedMenus, AvoidableMenus avoidableMenus) {
+        return !recommendedMenus.isDuplicate();
     }
 }

@@ -18,4 +18,15 @@ public final class Menus {
     public boolean isNumberRange(int minNumber, int maxNumber) {
         return menus.size() >= minNumber && menus.size() <= maxNumber;
     }
+
+    public boolean isDuplicate() {
+        return menus.stream()
+                .distinct()
+                .count() != menus.size();
+    }
+
+    public boolean hasSameMenu(Menus otherMenus) {
+        return this.menus.stream()
+                .anyMatch(otherMenus.menus::contains);
+    }
 }
