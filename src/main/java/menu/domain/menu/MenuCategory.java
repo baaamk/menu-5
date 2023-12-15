@@ -3,7 +3,7 @@ package menu.domain.menu;
 import java.util.Arrays;
 import java.util.List;
 
-public enum Menus {
+public enum MenuCategory {
     JAPANESE("일식", Arrays.asList(JapaneseMenu.values())),
     KOREAN("한식", Arrays.asList(KoreanMenu.values())),
     CHINESE("중식", Arrays.asList(ChineseMenu.values())),
@@ -13,13 +13,13 @@ public enum Menus {
     private String category;
     private List<Menu> menus;
 
-    Menus(String category, List<Menu> menus) {
+    MenuCategory(String category, List<Menu> menus) {
         this.category = category;
         this.menus = menus;
     }
 
     public static Menu of(String menuName) {
-        return Arrays.stream(Menus.values())
+        return Arrays.stream(MenuCategory.values())
                 .flatMap(menus -> menus.menus.stream())
                 .filter(menu -> menu.isSameName(menuName))
                 .findFirst()

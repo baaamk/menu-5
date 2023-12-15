@@ -1,7 +1,7 @@
 package menu.domain.coach;
 
 import menu.domain.menu.Menu;
-import menu.domain.menu.Menus;
+import menu.domain.menu.MenuCategory;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -21,8 +21,8 @@ public class AvoidableMenusTest {
 
     private static List<List<Menu>> provideUnValidMenus() {
         return List.of(
-                List.of(Menus.of("규동"), Menus.of("김밥"),
-                        Menus.of("동파육"), Menus.of("파인애플 볶음밥"))
+                List.of(MenuCategory.of("규동"), MenuCategory.of("김밥"),
+                        MenuCategory.of("동파육"), MenuCategory.of("파인애플 볶음밥"))
         );
     }
 
@@ -35,8 +35,8 @@ public class AvoidableMenusTest {
 
     private static List<List<Menu>> provideValidMenus() {
         return List.of(
-                List.of(Menus.of("규동"), Menus.of("김밥")),
-                List.of(Menus.of("규동")),
+                List.of(MenuCategory.of("규동"), MenuCategory.of("김밥")),
+                List.of(MenuCategory.of("규동")),
                 List.of()
         );
     }
