@@ -24,7 +24,7 @@ public class MenusRecommender {
 
     public List<RecommendedMenus> recommendMenus(List<AvoidableMenus> avoidableMenus) {
         List<MenuCategory> recommendedCategories = recommendCategories();
-        
+
         return avoidableMenus.stream()
                 .map(avoidableMenu -> recommendMenus(recommendedCategories, avoidableMenu))
                 .collect(Collectors.toList());
@@ -59,6 +59,10 @@ public class MenusRecommender {
     }
 
     private boolean checkRecommendedMenus(Menus recommendedMenus, AvoidableMenus avoidableMenus) {
-        return !recommendedMenus.isDuplicate();
+        return !recommendedMenus.isDuplicate() && !hasAvoidableMenus(recommendedMenus, avoidableMenus);
+    }
+
+    private boolean hasAvoidableMenus(Menus recommendedMenus, AvoidableMenus avoidableMenus) {
+        return recommendedMenus.hasSameMenu(avoidableMenus.getMenus());
     }
 }
