@@ -1,5 +1,6 @@
 package menu.controller;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import menu.model.Coach;
 import menu.utils.Validator;
 import menu.view.InputView;
@@ -11,11 +12,13 @@ public class Controller {
     private InputView inputView;
     private OutputView outputView;
     private ArrayList<Coach> coaches;
+    private ArrayList<String> categoryList;
 
     public Controller() {
         inputView = new InputView();
         outputView = new OutputView();
         coaches = new ArrayList<>();
+        categoryList = new ArrayList<>();
     }
 
     public void inputCoachName() {
@@ -56,8 +59,30 @@ public class Controller {
         }
     }
 
+    public void randomCategory() {
+        ArrayList<String> categories = new ArrayList<>();
+        categories.add("일식");
+        categories.add("한식");
+        categories.add("중식");
+        categories.add("아시안");
+        categories.add("양식");
+        int []cnt = new int[5];
+        for(int i=0; i<11; i++) {
+            int randIdx = Randoms.pickNumberInRange(0, 4);
+            cnt[randIdx]++;
+            if(cnt[randIdx]==3) {
+                cnt[randIdx]--;
+                i--;
+                continue;
+            }
+            String category = categories.get(randIdx);
+            categoryList.add(category);
+        }
+    }
+
     public void run() {
         inputCoachName();
         inputHateFood();
+        randomCategory();
     }
 }
