@@ -26,13 +26,13 @@ public class Controller {
 
     public void inputCoachName() {
         try{
-            outputView.startMenu();
             String inputName = inputView.readString();
             Validator.validateCsv(inputName,"[ERROR] 올바른 입력구조가 아님.");
             Validator.validateCsvTokenCount(inputName, 2,5,"[ERROR] 코치의 수는 2명에서 5명이어야 함.");
             String [] names = inputName.split(",");
-            for(String name:names) {
-                if (name.length() <= 1 || name.length() > 4)
+            for(int i=0; i<names.length; i++) {
+                names[i]=names[i].trim();
+                if (names[i].length() <= 1 || names[i].length() > 4)
                     throw new IllegalArgumentException("[ERROR]: 코치의 이름은 최소 2글자에서 최대 4글자임.");
             }
             for(String name:names) {
@@ -40,24 +40,33 @@ public class Controller {
             }
         }catch (IllegalArgumentException e) {
             outputView.printErrorMessage(e.getMessage());
+            inputCoachName();
         }
     }
 
     public void inputHateFood() {
         for(Coach coach:coaches) {
-            try {
-                outputView.outputHate(coach.getName());
-                String hateFood = inputView.readString();
-                Validator.validateCsv(hateFood, "[ERROR] 올바른 입력구조가 아님.");
-                Validator.validateCsvTokenCount(hateFood,0,2,"[ERROR]: 싫어하는 음식은 0개~2개 사이임.");
-                String [] foods = hateFood.split(",");
-                ArrayList<String> hate = new ArrayList<>();
-                for(String food:foods) {
-                    hate.add(food);
+            while(true){
+                try {
+                    outputView.outputHate(coach.getName());
+                    String hateFood = inputView.readString();
+                    if(hateFood== null || hateFood.isBlank())
+                        break;
+                    String [] foods = hateFood.split(",");
+                    for(int i=0; i<foods.length; i++) {
+                        foods[i]=foods[i].trim();
+                    }
+                    Validator.validateCsv(hateFood, "[ERROR] 올바른 입력구조가 아님.");
+                    Validator.validateCsvTokenCount(hateFood,0,2,"[ERROR]: 싫어하는 음식은 0개~2개 사이임.");
+                    ArrayList<String> hate = new ArrayList<>();
+                    for(String food:foods) {
+                        hate.add(food);
+                    }
+                    coach.setHate(hate);
+                    break;
+                }catch (IllegalArgumentException e) {
+                    outputView.printErrorMessage(e.getMessage());
                 }
-                coach.setHate(hate);
-            }catch (IllegalArgumentException e) {
-                outputView.printErrorMessage(e.getMessage());
             }
         }
     }
@@ -103,6 +112,7 @@ public class Controller {
     }
 
     public void run() {
+        outputView.startMenu();
         inputCoachName();
         inputHateFood();
         randomCategory();
