@@ -1,6 +1,7 @@
 package menu.controller;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import menu.model.Category;
 import menu.model.Coach;
 import menu.utils.Validator;
 import menu.view.InputView;
@@ -11,6 +12,7 @@ import java.util.ArrayList;
 public class Controller {
     private InputView inputView;
     private OutputView outputView;
+    private Category category;
     private ArrayList<Coach> coaches;
     private ArrayList<String> categoryList;
 
@@ -19,6 +21,7 @@ public class Controller {
         outputView = new OutputView();
         coaches = new ArrayList<>();
         categoryList = new ArrayList<>();
+        category = new Category();
     }
 
     public void inputCoachName() {
@@ -67,7 +70,7 @@ public class Controller {
         categories.add("아시안");
         categories.add("양식");
         int []cnt = new int[5];
-        for(int i=0; i<11; i++) {
+        for(int i=0; i<5; i++) {
             int randIdx = Randoms.pickNumberInRange(0, 4);
             cnt[randIdx]++;
             if(cnt[randIdx]==3) {
@@ -80,9 +83,29 @@ public class Controller {
         }
     }
 
+    public void pickMenu() {
+        for(int i=0; i<coaches.size(); i++) {
+            ArrayList<String> hateFood = coaches.get(i).getHate();
+            for(int j=0; j<categoryList.size(); j++) {
+                while (true) {
+                    String menu = Category.pickMenu(categoryList.get(j));
+                    if (!hateFood.contains(menu)) {
+                        if (coaches.get(i).checkFood(menu) == false) {
+                            coaches.get(i).setFood(menu);
+                            coaches.get(i).setFoodForCheck(menu);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     public void run() {
         inputCoachName();
         inputHateFood();
         randomCategory();
+        pickMenu();
+        outputView.printResult(coaches, categoryList);
     }
 }
