@@ -71,7 +71,8 @@ public class Controller {
         categories.add("양식");
         int []cnt = new int[5];
         for(int i=0; i<5; i++) {
-            int randIdx = Randoms.pickNumberInRange(0, 4);
+            int randIdx = Randoms.pickNumberInRange(1, 5);
+            randIdx--;
             cnt[randIdx]++;
             if(cnt[randIdx]==3) {
                 cnt[randIdx]--;
@@ -84,15 +85,15 @@ public class Controller {
     }
 
     public void pickMenu() {
-        for(int i=0; i<coaches.size(); i++) {
-            ArrayList<String> hateFood = coaches.get(i).getHate();
-            for(int j=0; j<categoryList.size(); j++) {
+        for(int i=0; i<categoryList.size(); i++) {
+            for(int j=0; j<coaches.size(); j++) {
+                ArrayList<String> hateFood = coaches.get(j).getHate();
                 while (true) {
-                    String menu = Category.pickMenu(categoryList.get(j));
+                    String menu = Category.pickMenu(categoryList.get(i));
                     if (!hateFood.contains(menu)) {
-                        if (coaches.get(i).checkFood(menu) == false) {
-                            coaches.get(i).setFood(menu);
-                            coaches.get(i).setFoodForCheck(menu);
+                        if (coaches.get(j).checkFood(menu) == false) {
+                            coaches.get(j).setFood(menu);
+                            coaches.get(j).setFoodForCheck(menu);
                             break;
                         }
                     }
