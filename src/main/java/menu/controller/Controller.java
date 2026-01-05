@@ -1,15 +1,21 @@
 package menu.controller;
 
+import menu.model.Coach;
 import menu.utils.Validator;
 import menu.view.InputView;
 import menu.view.OutputView;
 
+import java.util.ArrayList;
+
 public class Controller {
-    InputView inputView;
-    OutputView outputView;
+    private InputView inputView;
+    private OutputView outputView;
+    private ArrayList<Coach> coaches;
+
     public Controller() {
         inputView = new InputView();
         outputView = new OutputView();
+        coaches = new ArrayList<>();
     }
 
     public void inputCoachName() {
@@ -19,17 +25,39 @@ public class Controller {
             Validator.validateCsv(inputName,"[ERROR] 올바른 입력구조가 아님.");
             Validator.validateCsvTokenCount(inputName, 2,5,"[ERROR] 코치의 수는 2명에서 5명이어야 함.");
             String [] names = inputName.split(",");
-            for(String name:names){
-                if(name.length()<=1 || name.length()>4)
-                    throw new IllegalArgumentException("[ERROR]: 코치의 이름은 최소 2글자에서 최대 4글자임.")
+            for(String name:names) {
+                if (name.length() <= 1 || name.length() > 4)
+                    throw new IllegalArgumentException("[ERROR]: 코치의 이름은 최소 2글자에서 최대 4글자임.");
+            }
+            for(String name:names) {
+                coaches.add(new Coach(name));
             }
         }catch (IllegalArgumentException e) {
             outputView.printErrorMessage(e.getMessage());
         }
     }
 
+    public void inputHateFood() {
+        for(Coach coach:coaches) {
+            try {
+                outputView.outputHate(coach.getName());
+                String hateFood = inputView.readString();
+                Validator.validateCsv(hateFood, "[ERROR] 올바른 입력구조가 아님.");
+                Validator.validateCsvTokenCount(hateFood,0,2,"[ERROR]: 싫어하는 음식은 0개~2개 사이임.");
+                String [] foods = hateFood.split(",");
+                ArrayList<String> hate = new ArrayList<>();
+                for(String food:foods) {
+                    hate.add(food);
+                }
+                coach.setHate(hate);
+            }catch (IllegalArgumentException e) {
+                outputView.printErrorMessage(e.getMessage());
+            }
+        }
+    }
+
     public void run() {
         inputCoachName();
-
+        inputHateFood();
     }
 }
